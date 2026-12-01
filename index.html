@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <div class="calculator">
+            <div class="screen">
+                <div class="small" id="small"></div>
+                <div class="big" id="big">0</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn clear" onclick="clearAll()">AC</button>
+                <button class="btn clear" onclick="backspace()">⌫</button>
+                <button class="btn operator" onclick="percent()">%</button>
+                <button class="btn operator" data-op="÷" onclick="pressOperator('÷')">÷</button>
+
+                <button class="btn" onclick="pressNumber('7')">7</button>
+                <button class="btn" onclick="pressNumber('8')">8</button>
+                <button class="btn" onclick="pressNumber('9')">9</button>
+                <button class="btn operator" data-op="×" onclick="pressOperator('×')">×</button>
+
+                <button class="btn" onclick="pressNumber('4')">4</button>
+                <button class="btn" onclick="pressNumber('5')">5</button>
+                <button class="btn" onclick="pressNumber('6')">6</button>
+                <button class="btn operator" data-op="-" onclick="pressOperator('-')">−</button>
+
+                <button class="btn" onclick="pressNumber('1')">1</button>
+                <button class="btn" onclick="pressNumber('2')">2</button>
+                <button class="btn" onclick="pressNumber('3')">3</button>
+                <button class="btn operator" data-op="+" onclick="pressOperator('+')">+</button>
+
+                <button class="btn" onclick="negate()">±</button>
+                <button class="btn" onclick="pressNumber('0')">0</button>
+                <button class="btn" onclick="pressDot()">.</button>
+                <button class="btn equals" onclick="equals()">=</button>
+            </div>
+        </div>
+
+        <div class="history-box">
+            <div class="history-top">
+                <h2>History</h2>
+                <button class="clear-history" onclick="clearHistory()">Clear</button>
+            </div>
+            <ul id="historyList"></ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #1b1035, #3b2368 55%, #6b3b7a);
+}
+
+.wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* shared glass card look */
+.calculator,
+.history-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.calculator {
+    width: 340px;
+}
+
+/* ---------- Screen ---------- */
+.screen {
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 16px;
+    padding: 16px;
+    min-height: 104px;
+    margin-bottom: 18px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.small {
+    color: #b9a9d6;
+    font-size: 15px;
+    min-height: 22px;
+    word-break: break-all;
+}
+
+.big {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 300;
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+/* ---------- Buttons ---------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    height: 60px;
+    border: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f4eefc;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.btn:active {
+    transform: scale(0.94);
+}
+
+.operator {
+    color: #ffb88c;
+    background: rgba(255, 184, 140, 0.14);
+    font-size: 24px;
+}
+
+.operator:hover {
+    background: rgba(255, 184, 140, 0.26);
+}
+
+.operator.active {
+    background: #ffb88c;
+    color: #2a1648;
+}
+
+.clear {
+    color: #ff8fa3;
+    background: rgba(255, 143, 163, 0.14);
+    font-size: 18px;
+}
+
+.clear:hover {
+    background: rgba(255, 143, 163, 0.26);
+}
+
+.equals {
+    background: linear-gradient(135deg, #ff8fa3, #ffb88c);
+    color: #2a1648;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.equals:hover {
+    background: linear-gradient(135deg, #ff9fb0, #ffc59f);
+}
+
+/* ---------- History ---------- */
+.history-box {
+    width: 270px;
+    position: relative;
+}
+
+.history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 30px;
+}
+
+.history-top h2 {
+    color: #d9ccf0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.clear-history {
+    background: none;
+    border: none;
+    color: #ffb88c;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.clear-history:hover {
+    text-decoration: underline;
+}
+
+#historyList {
+    list-style: none;
+    position: absolute;
+    top: 66px;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+#historyList li {
+    padding: 10px 8px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#historyList li:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+#historyList .exp {
+    display: block;
+    color: #b9a9d6;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+#historyList .res {
+    display: block;
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 2px;
+    word-break: break-all;
+}
+
+#historyList li.empty {
+    color: #9d8fba;
+    font-size: 14px;
+    text-align: center;
+    cursor: default;
+    border: none;
+    margin-top: 30px;
+}
+
+#historyList li.empty:hover {
+    background: none;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+    .wrapper {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .calculator,
+    .history-box {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .history-box {
+        height: 230px;
+    }
+
+    .btn {
+        height: 54px;
+        font-size: 19px;
+    }
+}
